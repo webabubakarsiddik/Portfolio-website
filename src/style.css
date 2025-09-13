@@ -1,5 +1,4 @@
 @import "tailwindcss";
-
 @keyframes scroll {
     0% {
         transform: translateX(0);
@@ -12,7 +11,7 @@
 
 .slider {
     display: flex;
-    width: 340%;
+    width: 400%;
     /* দুইবার ইমেজ বসানোর জন্য */
     animation: scroll 40s linear infinite;
     /* ধীরে মুভ করবে */
@@ -32,6 +31,11 @@
    color: #ededed;
     background-color: rgb(17, 1, 1); 
 }
+.section{
+    max-width: 1200px;
+    margin: auto;
+}
+
 .header
 {
     position: fixed; 
@@ -45,6 +49,7 @@
     background: rgb(47, 33, 33);
     z-index: 100;
 }
+
 .logo{
     position: relative;
     font-size: 25px;
@@ -76,7 +81,6 @@
     width: 100%;
     justify-content: space-between;
     height: 100vh;
-    /* background: url(../public/Abu13.jpg) no-repeat; */
     background-size: cover;
     background-position: center;
     display: flex;
@@ -175,8 +179,9 @@
     padding-bottom: 20px;
     max-width: 630px;
     height: auto;
-     width: 100%; 
-    border-radius: 100%;
+     width: 40%; 
+     margin-left: 160px;
+    border-radius: 50%;
      opacity: 0;
     animation: slideTop 1s ease forwards;
     animation-delay: 2s;
@@ -724,4 +729,56 @@
         transform: translateY(0px);
           opacity: 1;
     }
-} 
+} ;
+
+
+/* ========== Base Global Fix ========== */
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+section {
+  padding: 4rem 1rem;
+}
+
+/* ========== Tablets (≥768px) ========== */
+@media (min-width: 768px) {
+  .home {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .home-content {
+    flex: 1;
+  }
+  .home-img {
+    flex: 1;
+    text-align: right;
+  }
+
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .services-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+/* ========== Desktop (≥1024px) ========== */
+@media (min-width: 1024px) {
+  .navbar {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+  }
+  /* .services-container {
+    grid-template-columns: repeat(3, 1fr);
+  } */
+}
